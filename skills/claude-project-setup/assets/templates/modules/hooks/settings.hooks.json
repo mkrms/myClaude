@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{FORMAT_RUNTIME}}",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/{{FORMAT_SCRIPT}}"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
