@@ -2,6 +2,7 @@
 
 整形に失敗しても編集は止めず、理由を Claude に伝える。
 """
+
 import json
 import os
 import subprocess
@@ -32,8 +33,13 @@ def main() -> int:
 
     try:
         result = subprocess.run(
-            [*command, str(file)], cwd=root, capture_output=True,
-            text=True, encoding="utf-8", errors="replace",
+            [*command, str(file)],
+            check=False,
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
         )
     except OSError as error:
         reason = str(error)
@@ -41,7 +47,8 @@ def main() -> int:
         if result.returncode == 0:
             return 0
         reason = (result.stderr or result.stdout).strip()
-    print(f"自動整形に失敗しました: {file.relative_to(root)}\n{reason[:1000]}", file=sys.stderr)
+    message = f"自動整形に失敗しました: {file.relative_to(root)}\n{reason[:1000]}"
+    print(message, file=sys.stderr)
     return 2
 
 

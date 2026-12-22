@@ -34,7 +34,7 @@
 ## 注意
 
 - `npx` や `node_modules/.bin/` のコマンドは、Windows ではシェルなしで起動できない。上の表のように `node` で本体を直接実行する。
-- Windows の `python3` は Microsoft Store の案内が開くだけのことがある。`{{FORMAT_RUNTIME}}` は、実際に動く `python` か `py` を確かめて選ぶ。チームで OS が混ざっていて同じ名前で動かなければ、採用を見送る。
+- Windows の `python3` は Microsoft Store の案内が開くだけのことがある。`{{FORMAT_RUNTIME}}` は、実際に動く `python` か `py` を確かめて選ぶ。uv のプロジェクトでは `"command": "uv"`、`"args": ["run", "python", "${CLAUDE_PROJECT_DIR}/.claude/hooks/format.py"]` に直すと、OS の違いを避けられる。チームで OS が混ざっていて同じ名前で動かなければ、採用を見送る。
 - `Edit` と `Write` での変更にだけ働く。Bash でファイルを書き換えたときは動かない。
 - 編集のたびに実行されるため、1〜2 秒で終わる、変更したファイルだけの処理にする。全体のテストや lint は入れない。
 - hook は利用者の権限で自動的に実行される。内容を利用者に示してから加える。

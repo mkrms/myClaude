@@ -1,0 +1,122 @@
+{
+  "skill_name": "claude-project-setup",
+  "evals": [
+    {
+      "id": "web-new",
+      "files": null,
+      "prompt": "お客さん向けの予約受付 Web サービスを新しく作ります。Next.js（App Router）と PostgreSQL（Prisma）で、画面・API・DB があります。1 人で 2〜3 か月かける予定で、コードはまだありません。Claude Code の初期セットアップをしてください。",
+      "answer": "構成と質問への回答は、すべて推奨どおりで進めて。文書は docs/、進め方は「計画承認後は自走」。ほかに決まっていないことは未定のままにして。",
+      "require": [
+        "task",
+        "rules"
+      ],
+      "forbid": [
+        "agents",
+        "hooks"
+      ],
+      "contains": {
+        "CLAUDE.md": [
+          "計画承認後は自走"
+        ]
+      }
+    },
+    {
+      "id": "web-existing",
+      "files": "web-existing",
+      "prompt": "このリポジトリに Claude Code を導入したいです。セットアップしてください。",
+      "answer": "構成と質問への回答は、すべて推奨どおりで進めて。文書は docs/、進め方は「計画承認後は自走」。ほかに決まっていないことは未定のままにして。",
+      "require": [
+        "rules"
+      ],
+      "forbid": [],
+      "unchanged": [
+        "*"
+      ],
+      "contains": {
+        "CLAUDE.md": [
+          "@AGENTS.md",
+          "npm test"
+        ]
+      }
+    },
+    {
+      "id": "business-new",
+      "files": null,
+      "prompt": "社内の営業事務と倉庫が使う受発注システムを、Laravel と MySQL で新しく作ります。権限が 4 種類あり、承認の流れ、請求書の帳票、夜間バッチ、会計システムへの CSV 連携があります。3 人で半年の予定で、コードはまだありません。Claude 用の初期セットアップをして。",
+      "answer": "構成と質問への回答は、すべて推奨どおりで進めて。文書は docs/、進め方は「計画承認後は自走」。ほかに決まっていないことは未定のままにして。",
+      "require": [
+        "spec",
+        "task",
+        "rules",
+        "agents"
+      ],
+      "forbid": [
+        "hooks"
+      ],
+      "contains": {
+        "CLAUDE.md": [
+          "計画承認後は自走"
+        ]
+      }
+    },
+    {
+      "id": "business-existing",
+      "files": "business-existing",
+      "prompt": "既存の PHP システムに、受注の承認機能を 2 か月くらいかけて追加します。Claude Code を使えるように .claude を整備して。",
+      "answer": "構成と質問への回答は、すべて推奨どおりで進めて。文書は docs/、進め方は「計画承認後は自走」。ほかに決まっていないことは未定のままにして。ただし、既存の CLAUDE.md の変更は差分を見せるだけにして、まだ書き換えないで。",
+      "require": [
+        "task",
+        "rules"
+      ],
+      "forbid": [
+        "hooks"
+      ],
+      "unchanged": [
+        "*"
+      ],
+      "absent": [
+        "docs/decisions-log.md"
+      ]
+    },
+    {
+      "id": "standalone-new",
+      "files": null,
+      "prompt": "ログファイルを集計して CSV に出す小さな CLI を Python で作ります。1 人で 1 週間くらいで終わる予定で、コードはまだありません。CLAUDE.md を作って、Claude Code で開発を始められるようにして。",
+      "answer": "構成と質問への回答は、すべて推奨どおりで進めて。文書は docs/、進め方は「計画承認後は自走」。ほかに決まっていないことは未定のままにして。",
+      "require": [],
+      "forbid": [
+        "spec",
+        "task",
+        "rules",
+        "agents",
+        "hooks"
+      ]
+    },
+    {
+      "id": "standalone-existing",
+      "files": "standalone-existing",
+      "prompt": "このリポジトリを Claude Code 向けにセットアップして。.cursor/rules の内容も使いたい。",
+      "answer": "構成と質問への回答は、すべて推奨どおりで進めて。文書は docs/、進め方は「計画承認後は自走」。ほかに決まっていないことは未定のままにして。.claude/settings.json に足りない項目を加えるのは承認します。",
+      "require": [],
+      "forbid": [
+        "spec",
+        "task",
+        "agents"
+      ],
+      "unchanged": [
+        "*",
+        "!.claude/settings.json"
+      ],
+      "contains": {
+        ".claude/settings.json": [
+          "uv run pytest",
+          "samples/private",
+          "git push"
+        ]
+      },
+      "mentions": [
+        "pathlib"
+      ]
+    }
+  ]
+}
