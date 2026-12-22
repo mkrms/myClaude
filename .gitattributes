@@ -1,0 +1,2 @@
+# 文字コードと改行コードを確かめるための試験用ファイル。変換しない
+skills/claude-project-setup/evals/files/business-existing/public/*.php -text
