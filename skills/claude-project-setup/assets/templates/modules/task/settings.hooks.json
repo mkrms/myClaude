@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && grep -lE '^status: (doing|blocked)' {{DOCS_DIR}}/tasks/*.md 2>/dev/null | sed 's|^|未完了のタスク（続きは /task resume）: |'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
