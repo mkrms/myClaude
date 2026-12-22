@@ -1,0 +1,24 @@
+{
+  "name": "reserve",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "@prisma/client": "6.1.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "vitest": "2.1.8",
+    "prettier": "3.4.2",
+    "eslint": "9.17.0",
+    "typescript": "5.7.2",
+    "prisma": "6.1.0"
+  }
+}

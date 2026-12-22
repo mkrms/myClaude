@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(uv run pytest *)"],
+    "deny": ["Read(./samples/private/**)"]
+  }
+}

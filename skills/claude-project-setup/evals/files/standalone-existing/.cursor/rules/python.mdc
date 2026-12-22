@@ -1,0 +1,8 @@
+---
+description: Python rules
+globs: src/**/*.py
+alwaysApply: false
+---
+
+- パスは pathlib を使う。
+- 元の写真は絶対に削除しない。移動ではなくコピーを初期値にする。
