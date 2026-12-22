@@ -1,59 +1,61 @@
-# プレースホルダ一覧
+# プレースホルダ一覧（コア）
 
-`assets/templates/` の各雛形が持つ `{{...}}` の意味と、何で埋めるか。自動調査とヒアリングの結果を
-ここに対応づけて置換する。値が未定なら「未定」または空欄（枠だけ残す）でよい。
+`assets/templates/core/` の雛形にある `{{...}}` を、調査結果と回答で置き換える。
 
-## プロジェクト共通
-| プレースホルダ | 意味 | 例 |
+## 置き換えの決まり
+
+- 当てはまらない項目は、行や節ごと削除する。空欄や「なし」の行を残さない。
+- 当てはまるが決まっていない項目は「未定」と書き、報告に含める。
+- `settings.json` に「未定」は書かない。コマンドが分からなければ、その行を削除する。
+- 置き換えたあとに `{{` が残っていないことを確かめる。
+
+## 共通
+
+| プレースホルダ | 内容 | 例 |
 |---|---|---|
-| `{{PROJECT_NAME}}` | プロジェクト名（表示名） | `MOMOTETSU` |
-| `{{PROJECT_SLUG}}` | ファイル名用スラッグ（kebab-case） | `momotetsu` |
-| `{{PROJECT_SUMMARY}}` | 概要（数行）。root CLAUDE.md 冒頭になる | 「2〜8人で遊べる…」 |
-| `{{PROJECT_SUMMARY_SHORT}}` | 一言要約（エージェント冒頭用） | 「2〜8人の桃鉄ライク双六」 |
-| `{{PROJECT_PURPOSE}}` | 目的 | |
-| `{{TARGET_AND_GOAL}}` | 対象ユーザー / 最終ゴール | |
-| `{{TECH_STACK}}` | 技術スタック | `Unity 6000.x（URP/2D）` |
-| `{{PUBLISHING}}` | 公開・配布先 | `WebGL / itch.io` |
-| `{{TODAY}}` | セットアップ実施日（絶対日付 YYYY-MM-DD） | `2026-06-30` |
+| `{{PROJECT_NAME}}` | プロジェクト名 | `受発注管理システム` |
+| `{{DOCS_DIR}}` | ドキュメントの置き場所。末尾に `/` を付けない | `docs`、`.claude/docs` |
+| `{{TODAY}}` | セットアップした日（絶対日付） | `2026-01-15` |
 
-## フェーズ
-| プレースホルダ | 意味 |
-|---|---|
-| `{{PHASE1_GOAL}}` / `{{PHASE1_SCOPE}}` | P1 の目的 / 概要 |
-| `{{PHASE2_GOAL}}` / `{{PHASE2_SCOPE}}` | P2 の目的 / 概要 |
-| `{{PHASE3_GOAL}}` / `{{PHASE3_SCOPE}}` | P3 の目的 / 概要 |
+## CLAUDE.md
 
-フェーズが 3 つ無い・段階分けが不要なプロジェクトなら、行を減らすかフェーズ表自体を簡素化してよい。
+| プレースホルダ | 内容 | 例 |
+|---|---|---|
+| `{{PROJECT_SUMMARY}}` | 何をするものかを 1〜3 行で | `取引先からの注文を受け付け、在庫の引き当てと出荷指示までを行う。` |
+| `{{USERS_AND_PURPOSE}}` | 誰が何のために使うか | `営業事務が、注文の入力と進み具合の確認に使う` |
+| `{{TECH_STACK}}` | 主な言語・フレームワーク・DB と版 | `PHP 8.3 / Laravel 11 / MySQL 8.0` |
+| `{{SETUP_COMMAND}}` | 初回の準備 | `composer install` |
+| `{{RUN_COMMAND}}` | 開発時の起動 | `npm run dev` |
+| `{{BUILD_COMMAND}}` | ビルド | `npm run build` |
+| `{{TEST_COMMAND}}` | 全体のテスト | `npm test` |
+| `{{TEST_SINGLE_COMMAND}}` | 1 件だけのテスト | `npm test -- path/to/file.test.ts` |
+| `{{LINT_COMMAND}}` | lint や型チェック | `npm run lint` |
+| `{{FORMAT_COMMAND}}` | フォーマット | `npm run format` |
+| `{{COMMAND_NOTES}}` | 実行の前提や注意 | `テストの前に DB コンテナを起動しておく。` |
+| `{{ARCHITECTURE}}` | 主なディレクトリの役割、処理の流れ、層の境界（箇条書き） | `- src/server/: API。DB には repositories/ を通して触れる` |
+| `{{CONVENTIONS}}` | コードから読み取りにくい規約や落とし穴（箇条書き） | `- 金額は税抜の整数（円）で持ち、表示するときに税を加える` |
+| `{{DOCS_ROWS}}` | ほかの文書の表の行。既存の文書と、選んだモジュールの分 | `\| docs/api.md \| 外部 API の仕様 \|` |
+| `{{WORKFLOW_RULES}}` | 実装の進め方。`workflow-modes.md` から選んだ文を写す | |
+| `{{EXTRA_RULES}}` | プロジェクト固有の運用ルール（箇条書き） | `- 本番 DB には接続しない。` |
 
-## 技術・決定
-| プレースホルダ | 意味 |
-|---|---|
-| `{{TECH_DECISIONS}}` | `.claude/CLAUDE.md` の技術決定事項（箇条書き） |
-| `{{INITIAL_DECISIONS}}` | decisions-log に追記する D-003 以降の初期決定（あれば） |
+## decisions-log.md
 
-## エージェント依存（実装対象で変わる）
-| プレースホルダ | 意味 | Unity 例 | Web/サーバ例 |
-|---|---|---|---|
-| `{{IMPLEMENTER_CONTEXT}}` | implementer の description 末尾 | `UnityMCP 経由で C# スクリプト・シーン・SO を作成` | `TypeScript/React の実装、API/DB 配線` |
-| `{{IMPLEMENTER_INTRO}}` | implementer 本文の導入 | `UnityMCP を通じて Unity エディタを操作します。` | `実装はリポジトリのソースを直接編集します。` |
-| `{{IMPLEMENTER_HOWTO}}` | 実装手段の具体 | `UnityMCP でスクリプト/シーン/コンポーネント設定` | `ソース編集・依存追加・マイグレーション` |
-| `{{IMPL_VERIFY}}` | 実装直後の検証手段 | `read_console でコンパイルエラー確認` | `型チェック・lint・dev server 起動確認` |
-| `{{IMPLEMENTER_EXTRA}}` | 追加指針（任意） | `パスは Assets/ 基準。新規シーンに Camera/Light` | |
-| `{{TESTER_CONTEXT}}` | tester の description 内 | `Unity Test Framework（NUnit）の EditMode/PlayMode テスト` | `Vitest/Jest のユニット・統合テスト` |
-| `{{TESTER_INTRO}}` | tester 本文の導入 | `Unity Test Framework（NUnit）でテストを書き、実行します。` | |
-| `{{TESTER_RUN}}` | テスト実行手段 | `UnityMCP の run_tests` | `npm test / pytest` |
-| `{{TEST_FRAMEWORK}}` | quality 方針のフレームワーク名 | `Unity Test Framework（NUnit）` | `Vitest` |
-| `{{DESIGNER_EXTRA}}` | designer の追加指針（任意） | `固有名称・素材を流用しない` | |
+| プレースホルダ | 内容 | 例 |
+|---|---|---|
+| `{{PROFILE}}` | 選んだプロファイル | `business-system` |
+| `{{MODULES}}` | 選んだモジュール | `spec・task`、`なし（コアのみ）` |
+| `{{SETUP_REASON}}` | この構成にした理由 | `業務ルールが多く、数か月の開発を見込むため` |
+| `{{SKIPPED_MODULES}}` | 見送ったモジュールと理由 | `hooks（フォーマッタが未導入のため）` |
+| `{{WORKFLOW_MODE}}` | 選んだ進め方 | `計画承認後は自走` |
+| `{{APPROVAL_POINTS}}` | 承認が必要な操作。`workflow-modes.md` の表から写す | |
+| `{{WORKFLOW_REASON}}` | その進め方を選んだ理由 | `設計は確認したいが、実装中の確認は減らしたいため` |
 
-## 規約（汎用デフォルトを入れる。プロジェクト都合で調整可）
-| プレースホルダ | 意味 |
-|---|---|
-| `{{EXTRA_PROHIBITIONS}}` | 追加の禁止事項（任意。例: Unity シーン/アセットの破壊的変更） |
-| `{{EXTRA_MUSTS}}` | 追加の厳守・推奨（任意。例: パス規約・実装後の確認手順） |
+セットアップ中にほかの決定があれば、D-003 以降に追加する。
 
-## 棚卸・仕様一覧
-| プレースホルダ | 意味 |
-|---|---|
-| `{{INVENTORY_ROWS}}` | inventory の要素一覧テーブル行（`\| 要素 \| フェーズ \| 概要 \| 仕様ファイル \|`）。初期は数行でよい |
-| `{{NEXT_ACTIONS}}` | 次のアクション（最初に仕様化する機能など） |
-| `{{FEATURE_ROWS}}` | spec/feature/README の一覧行。最初は空でルールだけ残してよい |
+## update-docs
+
+| プレースホルダ | 内容 | 例 |
+|---|---|---|
+| `{{UPDATE_DOCS_ROWS}}` | ほかの更新先の表の行。`{{DOCS_ROWS}}` に合わせる | `\| 外部 API の仕様 \| docs/api.md \|` |
+
+`description` に `: ` や `#` を含む値を入れるときは、YAML として読めるよう全体を引用符で囲む。
