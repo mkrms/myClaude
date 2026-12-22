@@ -118,8 +118,18 @@ hooks は規模と関係なく、採用条件だけで決める。
 
 選んだものだけを生成する。`assets/templates/` の雛形をもとに、`{{...}}` を調査結果と回答で置き換える。コアの雛形は `assets/templates/core/` にあり、モジュールの雛形は `assets/templates/modules/` にある。置き換える内容は `references/placeholders.md` に従う。
 
-- `scripts/scaffold.py` がモジュールの選択に対応していれば使う。引数は `--help` で確かめる（Windows で `python` が動かなければ `py` を使う）。
-- 選んだものに対応する雛形や `references/` のファイルがなければ、この SKILL.md の基準に従って直接書く。2 段構成の `CLAUDE.md` や `designer` / `implementer` を含む旧構成の雛形は使わない。
+`scripts/scaffold.py` で、選んだものだけを書き出す（Windows で `python` が動かなければ `py` を使う）。まず `--dry-run` を付け、作るファイルと既存のファイルを確かめる。
+
+```bash
+python <スキルのフォルダ>/scripts/scaffold.py --target <リポジトリ> --name <プロジェクト名> \
+  --profile business-system --modules spec,task,rules --rules database,batch \
+  --docs-dir docs --mode approve-plan --dry-run
+```
+
+- `--mode` は `approve-each`（都度承認）/ `approve-plan`（計画承認後は自走）/ `autonomous`（自走）。対象外の種別でコアだけを作るときは `--profile none`。そのほかの引数は `--help` で確かめる。
+- 引数で決まる値は自動で埋まる。残った `{{...}}` は、表示される「未記入」の一覧をもとに 1 つずつ埋める。
+- 既存のファイルは書き換えられず、「既存のため変更なし」と表示される。足りない内容は差分で提案する。`--force` は、利用者が上書きを明示的に求めたときだけ使う。
+- Python がなければ、同じ雛形を読んで直接書く。
 
 ファイルごとの決まり:
 
@@ -149,10 +159,8 @@ hooks は規模と関係なく、採用条件だけで決める。
 
 生成したものを確かめ、問題があれば直してから報告する。
 
-- [ ] 生成したファイルに `{{` が残っていない
-- [ ] `CLAUDE.md` が 200 行以内である
-- [ ] `settings.json` が JSON として正しい
-- [ ] スキル・エージェント・rules の frontmatter が正しく、rules の `paths:` が実在するファイルに一致する（コードがまだない場合は、予定の構成に合っている）
+- [ ] `python <スキルのフォルダ>/scripts/scaffold.py --target <リポジトリ> --check` がエラーなしで終わる。埋め残し、`CLAUDE.md` の行数（取り込むファイルを含めて 200 行以内）、JSON、frontmatter、rules の `paths:` を確かめている
+- [ ] 「注意」に出た内容を 1 つずつ見た。`paths:` に一致するファイルがないのは、コードがまだない場合だけ許される
 - [ ] ドキュメント内のパスが実在し、`<docs>` の置き場所が全体でそろっている
 - [ ] `CLAUDE.md` に書いたコマンドが動く。テストや lint など影響のないものだけを実行し、DB やデプロイに触れるものは実行しない
 - [ ] 承認していない既存ファイルの変更がない（`git status` と `git diff` で確かめる。git 管理でなければ、生成前の内容と比べる）
